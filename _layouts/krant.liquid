@@ -1,0 +1,3 @@
+{% capture target %}{{ '/' | relative_url }}?editie={{ page.date | date: "%Y-%m-%d" }}{% endcapture %}
+<meta http-equiv="refresh" content="0;url={{ target }}">
+<a href="{{ target }}">Lees deze editie</a>
