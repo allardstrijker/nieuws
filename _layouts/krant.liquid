@@ -21,37 +21,36 @@
 {% assign selected_date = page.date | date: "%Y-%m-%d" %}
 <div class="as-layout">
 <aside class="as-left" aria-label="Navigatie">
-<nav class="as-box as-links editions" aria-label="Edities">
-<h2>Edities</h2>
-<a href="{{ '/' | relative_url }}" {% unless page.date %}aria-current="page"{% endunless %}>Alle edities</a>
+<div class="as-box edition-menu"><h2>Edities</h2><nav class="editions" aria-label="Edities">
 {% for post in site.posts %}
 {% assign day = post.date | date: "%w" | plus: 0 %}{% assign month = post.date | date: "%m" | minus: 1 %}{% assign post_date = post.date | date: "%Y-%m-%d" %}
-<a href="{{ post.url | relative_url }}" data-edition="{{ post_date }}" {% if post_date == selected_date %}aria-current="page"{% endif %}><strong>{{ days[day] }} {{ post.date | date: "%-d" }} {{ months[month] }} {{ post.date | date: "%Y" }}</strong><span>{{ post.title | escape }}</span></a>
+<a href="{{ post.url | relative_url }}" data-edition="{{ post_date }}" {% if page.date %}{% if post_date == selected_date %}aria-current="page"{% endif %}{% elsif forloop.first %}aria-current="page"{% endif %}><strong>{{ days[day] }} {{ post.date | date: "%-d" }} {{ months[month] }} {{ post.date | date: "%Y" }}</strong><span>{{ post.title | escape }}</span></a>
 {% endfor %}
-</nav>
+</nav></div>
 </aside>
 <main id="hoofdinhoud" tabindex="-1">
-<div class="as-box page-title"><div><h1>{% if page.date %}Editie {{ page.date | date: "%d-%m-%Y" }}{% else %}Alle edities{% endif %}</h1><p id="count" aria-live="polite"></p></div></div>
+{% if site.education %}
 <div class="as-box toolbar" id="filters" hidden>
-<div class="search"><label for="search">Zoeken</label><input id="search" type="search" placeholder="Titel, samenvatting of bron"></div>
+<div><label for="sector">Sector</label><select id="sector"><option value="">Alle sectoren</option></select></div>
 <div><label for="tag">Onderwerp</label><select id="tag"><option value="">Alle onderwerpen</option></select></div>
-{% if site.education %}<div><label for="sector">Sector</label><select id="sector"><option value="">Alle sectoren</option></select></div><div><label for="type">Publicatietype</label><select id="type"><option value="">Alle publicatietypen</option></select></div>{% endif %}
-<button type="button" class="button" id="reset">Wissen</button>
+<button type="button" class="button" id="reset">Wis filters</button>
 </div>
+{% else %}
+<nav class="as-box topic-nav" aria-label="Onderwerpen" id="topics" hidden></nav>
+{% endif %}
 {% for post in site.posts %}
 {% assign post_date = post.date | date: "%Y-%m-%d" %}
 {% unless page.date and post_date > selected_date %}
 {% assign day = post.date | date: "%w" | plus: 0 %}{% assign month = post.date | date: "%m" | minus: 1 %}
 <section class="edition" data-edition="{{ post_date }}">
-<div class="edition-heading"><p class="date"><a href="{{ post.url | relative_url }}">{{ days[day] }} {{ post.date | date: "%-d" }} {{ months[month] }} {{ post.date | date: "%Y" }}</a></p><h2>{{ post.title | escape }}</h2>{% if post.note %}<p class="muted small">{{ post.note | escape }}</p>{% endif %}</div>
+<div class="edition-heading"><p class="date"><a href="{{ post.url | relative_url }}">{{ days[day] }} {{ post.date | date: "%-d" }} {{ months[month] }} {{ post.date | date: "%Y" }}</a></p>{% if post_date == selected_date or forloop.first %}<h1>{{ post.title | escape }}</h1>{% else %}<h2>{{ post.title | escape }}</h2>{% endif %}{% if post.note %}<p class="muted small">{{ post.note | escape }}</p>{% endif %}</div>
 <div class="grid">{{ post.content }}</div>
 </section>
 {% endunless %}
 {% endfor %}
-<div class="as-box empty" id="empty" hidden><h2>Geen berichten gevonden</h2><p>Probeer een andere zoekterm of ander filter.</p></div>
+<div class="as-box empty" id="empty" hidden><h2>Geen berichten gevonden</h2><p>Kies een ander filter.</p></div>
 </main>
 <aside class="as-right">
-<div class="as-box"><h2>Verzameling</h2><strong id="total" class="total">{{ site.posts.size }}</strong><p class="muted small">Edities</p><div class="as-links"><a href="{{ '/' | relative_url }}">Nieuwste editie</a><a href="https://github.com/allardstrijker/nieuws">GitHub repository</a></div></div>
 <nav class="as-box as-links" aria-label="Andere websites"><h2>Andere websites</h2>
       <a href="https://www.allardstrijker.nl/">Allard Strijker</a><a href="https://ainieuws.allardstrijker.nl/">AI nieuws</a><a href="https://allardstrijker.github.io/toetsingai/">AI en toetsing</a><a href="https://allardstrijker.github.io/21ev/">Algemene vaardigheden</a><a href="https://avatars.allardstrijker.nl/">Collegiale consultatie</a><a href="https://curriculumontwikkeling.allardstrijker.nl/">Curriculumontwikkeling</a><a href="https://allardstrijker.github.io/CRCPLNNR/">Curriculumplanner</a><a href="https://allardstrijker.github.io/CRCPLNNRHBO/">Curriculumplanner hbo</a><a href="https://dgai.allardstrijker.nl/">Digitale geletterdheid en AI</a><a href="https://allardstrijker.github.io/links/">Links</a><a href="https://allardstrijker.github.io/Mindmaps/">Mindmaps</a><a href="https://nieuws.allardstrijker.nl/" aria-current="page">Onderwijsnieuws</a><a href="https://prompts.allardstrijker.nl/">Prompts</a><a href="https://toetsing.allardstrijker.nl/">Toetsing</a>
     </nav>
