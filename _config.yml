@@ -1,3 +1,8 @@
-future: true
-baseurl: /nieuws
+title: "Onderwijsnieuws"
+description: "Onderwijs · Onderzoek · Toetsing · AI"
+url: "https://nieuws.allardstrijker.nl"
+baseurl: ""
 timezone: Europe/Amsterdam
+future: true
+education: true
+permalink: /:year/:month/:day/

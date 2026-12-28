@@ -1,3 +1,62 @@
-{% capture target %}{{ '/' | relative_url }}?editie={{ page.date | date: "%Y-%m-%d" }}{% endcapture %}
-<meta http-equiv="refresh" content="0;url={{ target }}">
-<a href="{{ target }}">Lees deze editie</a>
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#d32b10">
+<meta name="referrer" content="no-referrer">
+{% if page.date %}<title>{{ page.date | date: "%d-%m-%Y" }} | {{ site.title | escape }}</title>{% else %}<title>{{ site.title | escape }} | Allard Strijker</title>{% endif %}
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
+<script defer src="{{ '/news.js' | relative_url }}"></script>
+</head>
+<body>
+<a class="skip" href="#hoofdinhoud">Direct naar de inhoud</a>
+<header class="site-header"><div class="header-inner">
+<div class="brand"><p>Allard Strijker</p><a href="{{ '/' | relative_url }}">{{ site.title | escape }}</a><p class="subtitle">{{ site.description | escape }}</p></div>
+<img class="logo" src="{{ '/banner-logo.webp' | relative_url }}" alt="">
+</div></header>
+{% assign days = "Zondag,Maandag,Dinsdag,Woensdag,Donderdag,Vrijdag,Zaterdag" | split: "," %}
+{% assign months = "januari,februari,maart,april,mei,juni,juli,augustus,september,oktober,november,december" | split: "," %}
+{% assign selected_date = page.date | date: "%Y-%m-%d" %}
+<div class="as-layout">
+<aside class="as-left" aria-label="Navigatie">
+<nav class="as-box as-links editions" aria-label="Edities">
+<h2>Edities</h2>
+<a href="{{ '/' | relative_url }}" {% unless page.date %}aria-current="page"{% endunless %}>Alle edities</a>
+{% for post in site.posts %}
+{% assign day = post.date | date: "%w" | plus: 0 %}{% assign month = post.date | date: "%m" | minus: 1 %}{% assign post_date = post.date | date: "%Y-%m-%d" %}
+<a href="{{ post.url | relative_url }}" data-edition="{{ post_date }}" {% if post_date == selected_date %}aria-current="page"{% endif %}><strong>{{ days[day] }} {{ post.date | date: "%-d" }} {{ months[month] }} {{ post.date | date: "%Y" }}</strong><span>{{ post.title | escape }}</span></a>
+{% endfor %}
+</nav>
+</aside>
+<main id="hoofdinhoud" tabindex="-1">
+<div class="as-box page-title"><div><h1>{% if page.date %}Editie {{ page.date | date: "%d-%m-%Y" }}{% else %}Alle edities{% endif %}</h1><p id="count" aria-live="polite"></p></div></div>
+<div class="as-box toolbar" id="filters" hidden>
+<div class="search"><label for="search">Zoeken</label><input id="search" type="search" placeholder="Titel, samenvatting of bron"></div>
+<div><label for="tag">Onderwerp</label><select id="tag"><option value="">Alle onderwerpen</option></select></div>
+{% if site.education %}<div><label for="sector">Sector</label><select id="sector"><option value="">Alle sectoren</option></select></div><div><label for="type">Publicatietype</label><select id="type"><option value="">Alle publicatietypen</option></select></div>{% endif %}
+<button type="button" class="button" id="reset">Wissen</button>
+</div>
+{% for post in site.posts %}
+{% assign post_date = post.date | date: "%Y-%m-%d" %}
+{% unless page.date and post_date > selected_date %}
+{% assign day = post.date | date: "%w" | plus: 0 %}{% assign month = post.date | date: "%m" | minus: 1 %}
+<section class="edition" data-edition="{{ post_date }}">
+<div class="edition-heading"><p class="date"><a href="{{ post.url | relative_url }}">{{ days[day] }} {{ post.date | date: "%-d" }} {{ months[month] }} {{ post.date | date: "%Y" }}</a></p><h2>{{ post.title | escape }}</h2>{% if post.note %}<p class="muted small">{{ post.note | escape }}</p>{% endif %}</div>
+<div class="grid">{{ post.content }}</div>
+</section>
+{% endunless %}
+{% endfor %}
+<div class="as-box empty" id="empty" hidden><h2>Geen berichten gevonden</h2><p>Probeer een andere zoekterm of ander filter.</p></div>
+</main>
+<aside class="as-right">
+<div class="as-box"><h2>Verzameling</h2><strong id="total" class="total">{{ site.posts.size }}</strong><p class="muted small">Edities</p><div class="as-links"><a href="{{ '/' | relative_url }}">Nieuwste editie</a><a href="https://github.com/allardstrijker/nieuws">GitHub repository</a></div></div>
+<nav class="as-box as-links" aria-label="Andere websites"><h2>Andere websites</h2>
+      <a href="https://www.allardstrijker.nl/">Allard Strijker</a><a href="https://ainieuws.allardstrijker.nl/">AI nieuws</a><a href="https://allardstrijker.github.io/toetsingai/">AI en toetsing</a><a href="https://allardstrijker.github.io/21ev/">Algemene vaardigheden</a><a href="https://avatars.allardstrijker.nl/">Collegiale consultatie</a><a href="https://curriculumontwikkeling.allardstrijker.nl/">Curriculumontwikkeling</a><a href="https://allardstrijker.github.io/CRCPLNNR/">Curriculumplanner</a><a href="https://allardstrijker.github.io/CRCPLNNRHBO/">Curriculumplanner hbo</a><a href="https://dgai.allardstrijker.nl/">Digitale geletterdheid en AI</a><a href="https://allardstrijker.github.io/links/">Links</a><a href="https://allardstrijker.github.io/Mindmaps/">Mindmaps</a><a href="https://nieuws.allardstrijker.nl/" aria-current="page">Onderwijsnieuws</a><a href="https://prompts.allardstrijker.nl/">Prompts</a><a href="https://toetsing.allardstrijker.nl/">Toetsing</a>
+    </nav>
+</aside>
+</div>
+<footer>Samengesteld met AI. Raadpleeg de oorspronkelijke bronnen bij elk bericht.</footer>
+</body>
+</html>
